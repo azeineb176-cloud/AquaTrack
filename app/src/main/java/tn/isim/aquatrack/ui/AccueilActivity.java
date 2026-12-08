@@ -23,16 +23,22 @@ public class AccueilActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
 
     private JourneeViewModel viewModel;
-
     private PriseViewModel priseViewModel;
 
     private LiveData<Journee> journeeObservee;
+    private LiveData<Long> totalObserve;
 
     private Journee journeeActuelle;
 
     private String dateObservee;
 
+    private long idTotalObserve = -1L;
+
+    private long totalConsomme = 0L;
+
     private static final int OBJECTIF_PAR_DEFAUT = 2000;
+
+    private int objectifActuel = OBJECTIF_PAR_DEFAUT;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,10 +58,10 @@ public class AccueilActivity extends AppCompatActivity {
         priseViewModel = new ViewModelProvider(this)
                 .get(PriseViewModel.class);
 
-        // Désactiver l'ajout pendant le chargement
+        // Désactiver le bouton pendant le chargement
         binding.btnAjouterEau.setEnabled(false);
 
-        // Bouton Ajouter de l'eau
+        // Ajouter une prise
         binding.btnAjouterEau.setOnClickListener(
                 v -> afficherDialogueAjout()
         );
@@ -91,7 +97,7 @@ public class AccueilActivity extends AppCompatActivity {
         chargerJourneeActuelle();
     }
 
-    // Charger la journée actuelle depuis Room
+    // Charger la journée actuelle
     private void chargerJourneeActuelle() {
 
         String dateActuelle = DateUtil.aujourdhui();
@@ -102,11 +108,17 @@ public class AccueilActivity extends AppCompatActivity {
                 journeeObservee.removeObservers(this);
             }
 
+            arreterObservationTotal();
+
             dateObservee = dateActuelle;
 
             journeeActuelle = null;
 
+            objectifActuel = OBJECTIF_PAR_DEFAUT;
+
             binding.btnAjouterEau.setEnabled(false);
+
+            actualiserProgression();
 
             journeeObservee =
                     viewModel.observerJourneeParDate(dateActuelle);
@@ -119,16 +131,20 @@ public class AccueilActivity extends AppCompatActivity {
                         journee != null
                 );
 
-                int objectif = journee != null
-                        ? journee.getObjectifMl()
-                        : OBJECTIF_PAR_DEFAUT;
+                if (journee != null) {
 
-                binding.txtObjectifAccueil.setText(
-                        getString(
-                                R.string.format_quantite_ml,
-                                objectif
-                        )
-                );
+                    objectifActuel = journee.getObjectifMl();
+
+                    observerTotal(journee.getIdJournee());
+
+                } else {
+
+                    objectifActuel = OBJECTIF_PAR_DEFAUT;
+
+                    arreterObservationTotal();
+                }
+
+                actualiserProgression();
             });
         }
 
@@ -139,7 +155,93 @@ public class AccueilActivity extends AppCompatActivity {
         );
     }
 
-    // Afficher la boîte de dialogue
+    // Observer le total consommé depuis Room
+    private void observerTotal(long idJournee) {
+
+        // Éviter de créer plusieurs observateurs
+        if (idTotalObserve == idJournee
+                && totalObserve != null) {
+
+            return;
+        }
+
+        arreterObservationTotal();
+
+        idTotalObserve = idJournee;
+
+        totalObserve =
+                priseViewModel.getTotalParJournee(idJournee);
+
+        totalObserve.observe(this, total -> {
+
+            totalConsomme = total != null ? total : 0L;
+
+            actualiserProgression();
+        });
+    }
+
+    // Arrêter l'observation de l'ancienne journée
+    private void arreterObservationTotal() {
+
+        if (totalObserve != null) {
+
+            totalObserve.removeObservers(this);
+
+            totalObserve = null;
+        }
+
+        idTotalObserve = -1L;
+
+        totalConsomme = 0L;
+    }
+
+    // Actualiser le compteur et la barre
+    private void actualiserProgression() {
+
+        // Afficher le total consommé
+        binding.txtTotalConsomme.setText(
+                getString(
+                        R.string.format_quantite_ml,
+                        totalConsomme
+                )
+        );
+
+        // Afficher l'objectif quotidien
+        binding.txtObjectifAccueil.setText(
+                getString(
+                        R.string.format_quantite_ml,
+                        objectifActuel
+                )
+        );
+
+        // Calculer le pourcentage
+        long pourcentage = 0L;
+
+        if (objectifActuel > 0) {
+
+            pourcentage = Math.round(
+                    totalConsomme * 100.0 / objectifActuel
+            );
+        }
+
+        // Limiter la barre à 100 %
+        binding.progressionEau.setProgress(
+                (int) Math.max(
+                        0L,
+                        Math.min(pourcentage, 100L)
+                )
+        );
+
+        // Afficher le pourcentage réel
+        binding.txtPourcentage.setText(
+                getString(
+                        R.string.format_pourcentage,
+                        pourcentage
+                )
+        );
+    }
+
+    // Afficher la boîte de dialogue d'ajout
     private void afficherDialogueAjout() {
 
         if (journeeActuelle == null
@@ -195,7 +297,7 @@ public class AccueilActivity extends AppCompatActivity {
         dialogue.show();
     }
 
-    // Valider et enregistrer la prise
+    // Valider et enregistrer une prise
     private void enregistrerPrise(
             DialogAjoutPriseBinding dialogueBinding,
             AlertDialog dialogue) {
@@ -217,7 +319,6 @@ public class AccueilActivity extends AppCompatActivity {
 
         int quantite;
 
-        // Convertir la quantité en entier
         try {
 
             quantite = Integer.parseInt(saisie);
@@ -241,7 +342,7 @@ public class AccueilActivity extends AppCompatActivity {
             return;
         }
 
-        // Vérifier que la journée est toujours disponible
+        // Vérifier la journée actuelle
         if (journeeActuelle == null
                 || !journeeActuelle.getDate()
                 .equals(DateUtil.aujourdhui())) {
@@ -259,14 +360,14 @@ public class AccueilActivity extends AppCompatActivity {
             return;
         }
 
-        // Créer la prise d'eau
+        // Créer la nouvelle prise
         Prise nouvellePrise = new Prise(
                 journeeActuelle.getIdJournee(),
                 quantite,
                 System.currentTimeMillis()
         );
 
-        // Enregistrer la prise dans Room
+        // Enregistrer dans Room
         priseViewModel.inserer(nouvellePrise);
 
         dialogue.dismiss();

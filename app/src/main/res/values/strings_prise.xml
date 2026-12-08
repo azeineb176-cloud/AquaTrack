@@ -12,4 +12,7 @@
     <string name="prise_erreur_invalide">Saisissez une quantité comprise entre 1 et 10000 ml.</string>
     <string name="prise_journee_indisponible">La journée est en cours de chargement. Réessayez.</string>
 
+    <!-- Progression dynamique -->
+    <string name="format_pourcentage">%1$d %%</string>
+
 </resources>
