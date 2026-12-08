@@ -10,6 +10,7 @@ import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import tn.isim.aquatrack.data.dao.JourneeDao;
+import tn.isim.aquatrack.data.dao.PriseDao;
 import tn.isim.aquatrack.data.entity.Journee;
 import tn.isim.aquatrack.data.entity.Prise;
 
@@ -29,6 +30,9 @@ public abstract class AquaDatabase extends RoomDatabase {
     // Accès au DAO des journées
     public abstract JourneeDao journeeDao();
 
+    // Accès au DAO des prises d'eau
+    public abstract PriseDao priseDao();
+
     // Migration de la version 1 vers la version 2
     public static final Migration MIGRATION_1_2 =
             new Migration(1, 2) {
@@ -37,7 +41,7 @@ public abstract class AquaDatabase extends RoomDatabase {
                 public void migrate(
                         @NonNull SupportSQLiteDatabase database) {
 
-                    // Création de la nouvelle table prises
+                    // Création de la table prises
                     database.execSQL(
                             "CREATE TABLE IF NOT EXISTS `prises` (" +
                                     "`idPrise` INTEGER PRIMARY KEY " +
