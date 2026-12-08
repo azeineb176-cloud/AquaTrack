@@ -1,6 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Application -->
     <string name="app_name">AquaTrack</string>
+
+    <!-- Splash -->
     <string name="splash_message">Suivez votre consommation d\'eau</string>
+
+    <!-- Accueil -->
     <string name="accueil_bonjour">Bonjour 👋</string>
     <string name="accueil_sous_titre">Prenez soin de vous, une gorgée à la fois.</string>
     <string name="accueil_aujourdhui">Aujourd\'hui</string>
@@ -13,4 +20,15 @@
     <string name="accueil_valeur_initiale">0 ml</string>
     <string name="accueil_objectif_initial">2000 ml</string>
     <string name="accueil_pourcentage_initial">0 %</string>
+
+    <!-- Historique -->
+    <string name="historique_titre">Historique</string>
+    <string name="historique_sous_titre">Retrouvez vos consommations précédentes.</string>
+    <string name="historique_icone" translatable="false">📅</string>
+    <string name="historique_vide">Aucune journée enregistrée</string>
+    <string name="historique_vide_message">Votre historique apparaîtra ici après l\'enregistrement de vos prises.</string>
+
+    <!-- Navigation -->
+    <string name="retour_accueil">Retour à l\'accueil</string>
+
 </resources>

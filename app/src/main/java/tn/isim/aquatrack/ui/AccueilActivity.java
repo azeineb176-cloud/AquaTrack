@@ -1,5 +1,6 @@
 package tn.isim.aquatrack.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,5 +17,16 @@ public class AccueilActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        // Navigation vers l'historique
+        binding.btnHistorique.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    AccueilActivity.this,
+                    HistoriqueActivity.class
+            );
+
+            startActivity(intent);
+        });
     }
 }

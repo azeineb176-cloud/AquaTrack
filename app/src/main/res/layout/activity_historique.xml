@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_accueil"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espace_24">
+
+        <!-- Titre -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/historique_titre"
+            android:textColor="@color/bleu_fonce"
+            android:textSize="@dimen/texte_30"
+            android:textStyle="bold" />
+
+        <!-- Sous-titre -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espace_8"
+            android:text="@string/historique_sous_titre"
+            android:textColor="@color/bleu_secondaire"
+            android:textSize="@dimen/texte_15" />
+
+        <!-- État vide de l'historique -->
+        <LinearLayout
+            android:id="@+id/etatVide"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espace_32"
+            android:background="@drawable/bg_carte_blanche"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/espace_32">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/historique_icone"
+                android:textSize="@dimen/texte_42" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espace_20"
+                android:gravity="center"
+                android:text="@string/historique_vide"
+                android:textColor="@color/bleu_fonce"
+                android:textSize="@dimen/texte_20"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espace_12"
+                android:gravity="center"
+                android:text="@string/historique_vide_message"
+                android:textColor="@color/bleu_secondaire"
+                android:textSize="@dimen/texte_15" />
+
+        </LinearLayout>
+
+        <!-- Bouton de retour -->
+        <Button
+            android:id="@+id/btnRetourAccueil"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/bouton_hauteur"
+            android:layout_marginTop="@dimen/espace_24"
+            android:text="@string/retour_accueil"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+
+</ScrollView>
