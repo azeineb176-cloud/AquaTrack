@@ -2,12 +2,13 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
 
-    <corners android:radius="24dp" />
+    <corners
+        android:radius="@dimen/carte_accueil_rayon" />
 
     <gradient
         android:angle="135"
-        android:startColor="#0875D1"
-        android:endColor="#083B80"
+        android:startColor="@color/bleu_principal"
+        android:endColor="@color/bleu_fonce"
         android:type="linear" />
 
 </shape>

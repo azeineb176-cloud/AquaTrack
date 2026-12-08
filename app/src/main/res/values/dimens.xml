@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Marges et espacements -->
+    <dimen name="espace_8">8dp</dimen>
+    <dimen name="espace_10">10dp</dimen>
+    <dimen name="espace_12">12dp</dimen>
+    <dimen name="espace_20">20dp</dimen>
+    <dimen name="espace_24">24dp</dimen>
+    <dimen name="espace_28">28dp</dimen>
+    <dimen name="espace_32">32dp</dimen>
+    <dimen name="espace_48">48dp</dimen>
+
+    <!-- Tailles des textes -->
+    <dimen name="texte_15">15sp</dimen>
+    <dimen name="texte_16">16sp</dimen>
+    <dimen name="texte_17">17sp</dimen>
+    <dimen name="texte_20">20sp</dimen>
+    <dimen name="texte_30">30sp</dimen>
+    <dimen name="texte_34">34sp</dimen>
+    <dimen name="texte_42">42sp</dimen>
+
+    <!-- Composants du Splash -->
+    <dimen name="splash_logo_largeur">150dp</dimen>
+    <dimen name="splash_logo_hauteur">180dp</dimen>
+    <dimen name="splash_chargement">42dp</dimen>
+    <dimen name="splash_vagues_hauteur">150dp</dimen>
+
+    <!-- Composants de l'accueil -->
+    <dimen name="goutte_largeur">72dp</dimen>
+    <dimen name="goutte_hauteur">90dp</dimen>
+    <dimen name="bouton_hauteur">56dp</dimen>
+    <dimen name="progression_hauteur">12dp</dimen>
+    <dimen name="carte_elevation">5dp</dimen>
+
+    <!-- Cartes -->
+    <dimen name="carte_accueil_rayon">24dp</dimen>
+    <dimen name="carte_blanche_rayon">18dp</dimen>
+    <dimen name="carte_bordure">1dp</dimen>
+
+    <!-- Images vectorielles -->
+    <dimen name="vector_logo_largeur">160dp</dimen>
+    <dimen name="vector_logo_hauteur">190dp</dimen>
+    <dimen name="vector_vagues_largeur">400dp</dimen>
+    <dimen name="vector_vagues_hauteur">160dp</dimen>
+
+</resources>

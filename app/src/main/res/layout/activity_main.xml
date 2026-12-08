@@ -2,65 +2,65 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F9FF"
+    android:background="@color/fond_accueil"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="@dimen/espace_24">
 
         <!-- En-tête -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/accueil_bonjour"
-            android:textColor="#083B80"
-            android:textSize="30sp"
+            android:textColor="@color/bleu_fonce"
+            android:textSize="@dimen/texte_30"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/espace_8"
             android:text="@string/accueil_sous_titre"
-            android:textColor="#64809F"
-            android:textSize="15sp" />
+            android:textColor="@color/bleu_secondaire"
+            android:textSize="@dimen/texte_15" />
 
         <!-- Carte de consommation -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="@dimen/espace_32"
             android:background="@drawable/bg_carte_accueil"
-            android:elevation="5dp"
+            android:elevation="@dimen/carte_elevation"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="@dimen/espace_24">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/accueil_aujourdhui"
-                android:textColor="#FFFFFF"
-                android:textSize="17sp" />
+                android:textColor="@color/white"
+                android:textSize="@dimen/texte_17" />
 
             <ImageView
-                android:layout_width="72dp"
-                android:layout_height="90dp"
+                android:layout_width="@dimen/goutte_largeur"
+                android:layout_height="@dimen/goutte_hauteur"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/espace_12"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/logo_aquatrack"
-                android:tint="#FFFFFF" />
+                android:tint="@color/white" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/accueil_valeur_initiale"
-                android:textColor="#FFFFFF"
-                android:textSize="42sp"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texte_42"
                 android:textStyle="bold" />
 
             <TextView
@@ -68,36 +68,36 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/accueil_consommation"
-                android:textColor="#E3F2FF"
-                android:textSize="15sp" />
+                android:textColor="@color/bleu_clair"
+                android:textSize="@dimen/texte_15" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="@dimen/espace_20"
                 android:text="@string/accueil_progression"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                android:textColor="@color/white"
+                android:textSize="@dimen/texte_15" />
 
             <ProgressBar
                 android:id="@+id/progressionEau"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:layout_marginTop="10dp"
+                android:layout_height="@dimen/progression_hauteur"
+                android:layout_marginTop="@dimen/espace_10"
                 android:max="100"
                 android:progress="0"
-                android:progressTint="#FFFFFF"
-                android:progressBackgroundTint="#77B5EA" />
+                android:progressTint="@color/white"
+                android:progressBackgroundTint="@color/bleu_progression" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/espace_12"
                 android:gravity="end"
                 android:text="@string/accueil_pourcentage_initial"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                android:textColor="@color/white"
+                android:textSize="@dimen/texte_15" />
 
         </LinearLayout>
 
@@ -105,26 +105,26 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/espace_24"
             android:background="@drawable/bg_carte_blanche"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="20dp">
+            android:padding="@dimen/espace_20">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/accueil_objectif"
-                android:textColor="#315681"
-                android:textSize="16sp" />
+                android:textColor="@color/bleu_texte"
+                android:textSize="@dimen/texte_16" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/accueil_objectif_initial"
-                android:textColor="#0875D1"
-                android:textSize="20sp"
+                android:textColor="@color/bleu_principal"
+                android:textSize="@dimen/texte_20"
                 android:textStyle="bold" />
 
         </LinearLayout>
@@ -133,18 +133,18 @@
         <Button
             android:id="@+id/btnAjouterEau"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="28dp"
+            android:layout_height="@dimen/bouton_hauteur"
+            android:layout_marginTop="@dimen/espace_28"
             android:text="@string/accueil_ajouter"
             android:textAllCaps="false"
-            android:textSize="17sp" />
+            android:textSize="@dimen/texte_17" />
 
         <!-- Bouton historique -->
         <Button
             android:id="@+id/btnHistorique"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="@dimen/bouton_hauteur"
+            android:layout_marginTop="@dimen/espace_12"
             android:text="@string/accueil_historique"
             android:textAllCaps="false" />
 
@@ -152,8 +152,8 @@
         <Button
             android:id="@+id/btnParametres"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="@dimen/bouton_hauteur"
+            android:layout_marginTop="@dimen/espace_12"
             android:text="@string/accueil_parametres"
             android:textAllCaps="false" />
 

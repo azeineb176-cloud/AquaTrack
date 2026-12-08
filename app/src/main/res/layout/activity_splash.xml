@@ -2,55 +2,54 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="@dimen/espace_24">
 
         <ImageView
-            android:layout_width="150dp"
-            android:layout_height="180dp"
+            android:layout_width="@dimen/splash_logo_largeur"
+            android:layout_height="@dimen/splash_logo_hauteur"
             android:src="@drawable/logo_aquatrack"
             android:contentDescription="@string/app_name" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/espace_8"
             android:text="@string/app_name"
-            android:textColor="#083B80"
-            android:textSize="34sp"
+            android:textColor="@color/bleu_fonce"
+            android:textSize="@dimen/texte_34"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/espace_12"
             android:gravity="center"
             android:text="@string/splash_message"
-            android:textColor="#315681"
-            android:textSize="16sp" />
+            android:textColor="@color/bleu_texte"
+            android:textSize="@dimen/texte_16" />
 
         <ProgressBar
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginTop="48dp"
+            android:layout_width="@dimen/splash_chargement"
+            android:layout_height="@dimen/splash_chargement"
+            android:layout_marginTop="@dimen/espace_48"
             android:indeterminate="true"
-            android:indeterminateTint="#0875D1" />
+            android:indeterminateTint="@color/bleu_principal" />
 
     </LinearLayout>
 
     <ImageView
         android:layout_width="match_parent"
-        android:layout_height="150dp"
+        android:layout_height="@dimen/splash_vagues_hauteur"
         android:layout_gravity="bottom"
         android:src="@drawable/waves_bottom"
         android:scaleType="fitXY"
         android:contentDescription="@null" />
-
 
 </FrameLayout>

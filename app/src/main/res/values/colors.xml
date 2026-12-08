@@ -1,5 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Couleurs de base -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Palette principale AquaTrack -->
+    <color name="fond_accueil">#F4F9FF</color>
+    <color name="bleu_fonce">#083B80</color>
+    <color name="bleu_principal">#0875D1</color>
+    <color name="bleu_texte">#315681</color>
+    <color name="bleu_secondaire">#64809F</color>
+    <color name="bleu_clair">#E3F2FF</color>
+    <color name="bleu_progression">#77B5EA</color>
+
+    <!-- Bordure des cartes -->
+    <color name="bordure_carte">#E1ECF7</color>
+
+    <!-- Couleurs du logo -->
+    <color name="logo_fond">#DDF4FF</color>
+    <color name="logo_vague_claire">#8ED4FF</color>
+    <color name="logo_vague_moyenne">#42B5F5</color>
+
+    <!-- Couleurs des vagues du Splash -->
+    <color name="vague_arriere">#C7E9FF</color>
+    <color name="vague_centrale">#83CBFA</color>
+    <color name="vague_avant">#299BEA</color>
+
 </resources>
