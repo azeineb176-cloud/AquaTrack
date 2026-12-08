@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Ajout d'une prise d'eau -->
+    <string name="prise_ajout_titre">Ajouter une prise d\'eau</string>
+    <string name="prise_ajout_description">Saisissez la quantité consommée en ml.</string>
+    <string name="prise_quantite_hint">Exemple : 250</string>
+    <string name="prise_action_ajouter">Ajouter</string>
+
+    <!-- Validation -->
+    <string name="prise_erreur_vide">Veuillez saisir une quantité.</string>
+    <string name="prise_erreur_invalide">Saisissez une quantité comprise entre 1 et 10000 ml.</string>
+    <string name="prise_journee_indisponible">La journée est en cours de chargement. Réessayez.</string>
+
+</resources>

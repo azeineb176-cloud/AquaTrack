@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/espace_24">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/prise_ajout_description"
+        android:textColor="@color/bleu_texte"
+        android:textSize="@dimen/texte_16" />
+
+    <EditText
+        android:id="@+id/editQuantite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/bouton_hauteur"
+        android:layout_marginTop="@dimen/espace_12"
+        android:hint="@string/prise_quantite_hint"
+        android:inputType="number"
+        android:maxLength="5"
+        android:singleLine="true"
+        android:importantForAutofill="no"
+        android:textSize="@dimen/texte_20" />
+
+</LinearLayout>
