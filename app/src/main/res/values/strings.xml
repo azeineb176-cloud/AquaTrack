@@ -28,6 +28,18 @@
     <string name="historique_vide">Aucune journée enregistrée</string>
     <string name="historique_vide_message">Votre historique apparaîtra ici après l\'enregistrement de vos prises.</string>
 
+    <!-- Paramètres -->
+    <string name="parametres_sous_titre">Personnalisez votre suivi d\'hydratation.</string>
+    <string name="parametres_objectif_titre">💧 Objectif quotidien</string>
+    <string name="parametres_objectif_description">Quantité d\'eau à atteindre chaque jour.</string>
+    <string name="parametres_langue">🌐 Langue</string>
+    <string name="parametres_francais">Français</string>
+    <string name="parametres_anglais">English</string>
+    <string name="parametres_tri">↕ Tri des journées</string>
+    <string name="parametres_tri_recent">Du plus récent au plus ancien</string>
+    <string name="parametres_tri_ancien">Du plus ancien au plus récent</string>
+    <string name="parametres_message_temporaire">Modification des paramètres à venir.</string>
+
     <!-- Navigation -->
     <string name="retour_accueil">Retour à l\'accueil</string>
 

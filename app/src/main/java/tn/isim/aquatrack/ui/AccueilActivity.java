@@ -28,5 +28,16 @@ public class AccueilActivity extends AppCompatActivity {
 
             startActivity(intent);
         });
+
+        // Navigation vers les paramètres
+        binding.btnParametres.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    AccueilActivity.this,
+                    ParametresActivity.class
+            );
+
+            startActivity(intent);
+        });
     }
 }
