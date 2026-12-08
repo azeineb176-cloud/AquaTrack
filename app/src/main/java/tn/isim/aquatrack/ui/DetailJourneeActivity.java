@@ -3,43 +3,66 @@ package tn.isim.aquatrack.ui;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import java.text.DateFormat;
-import java.util.Date;
+import androidx.lifecycle.ViewModelProvider;
 
 import tn.isim.aquatrack.databinding.ActivityDetailJourneeBinding;
+import tn.isim.aquatrack.util.DateUtil;
+import tn.isim.aquatrack.viewmodel.JourneeViewModel;
 
 public class DetailJourneeActivity extends AppCompatActivity {
 
-    public static final String EXTRA_DATE =
-            "tn.isim.aquatrack.EXTRA_DATE";
+    public static final String EXTRA_ID_JOURNEE =
+            "tn.isim.aquatrack.EXTRA_ID_JOURNEE";
 
     private ActivityDetailJourneeBinding binding;
 
+    private JourneeViewModel viewModel;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
 
-        binding = ActivityDetailJourneeBinding.inflate(getLayoutInflater());
+        binding = ActivityDetailJourneeBinding.inflate(
+                getLayoutInflater()
+        );
+
         setContentView(binding.getRoot());
 
-        // Vérification de la présence de la date
-        if (!getIntent().hasExtra(EXTRA_DATE)) {
+        // Récupération de l'identifiant transmis
+        long idJournee = getIntent().getLongExtra(
+                EXTRA_ID_JOURNEE,
+                -1L
+        );
+
+        // Vérification de l'identifiant
+        if (idJournee <= 0) {
+
             finish();
             return;
         }
 
-        // Récupération de la date transmise par l'Intent
-        long date = getIntent().getLongExtra(EXTRA_DATE, 0L);
+        // Initialisation du ViewModel
+        viewModel = new ViewModelProvider(this)
+                .get(JourneeViewModel.class);
 
-        // Formatage de la date
-        String dateFormatee = DateFormat
-                .getDateInstance(DateFormat.LONG)
-                .format(new Date(date));
+        // Observer la journée sélectionnée dans Room
+        viewModel.getJourneeParId(idJournee)
+                .observe(this, journee -> {
 
-        binding.txtDateJournee.setText(dateFormatee);
+                    if (journee == null) {
+
+                        finish();
+                        return;
+                    }
+
+                    binding.txtDateJournee.setText(
+                            DateUtil.formaterDate(journee.getDate())
+                    );
+                });
 
         // Retour vers l'historique
-        binding.btnRetourHistorique.setOnClickListener(v -> finish());
+        binding.btnRetourHistorique
+                .setOnClickListener(v -> finish());
     }
 }

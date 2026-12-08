@@ -68,7 +68,6 @@ public class AccueilActivity extends AppCompatActivity {
 
     private void chargerJourneeActuelle() {
 
-        // Récupérer la date actuelle
         String dateActuelle = DateUtil.aujourdhui();
 
         // Observer la journée actuelle
@@ -106,12 +105,10 @@ public class AccueilActivity extends AppCompatActivity {
             });
         }
 
-        // Créer la journée si elle n'existe pas
-        Journee nouvelleJournee = new Journee(
+        // Créer la journée en conservant le dernier objectif
+        viewModel.assurerJournee(
                 dateActuelle,
                 OBJECTIF_PAR_DEFAUT
         );
-
-        viewModel.inserer(nouvelleJournee);
     }
 }

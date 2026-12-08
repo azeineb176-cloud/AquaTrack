@@ -15,11 +15,11 @@ import tn.isim.aquatrack.data.entity.Journee;
 @Dao
 public interface JourneeDao {
 
-    // Ajouter une journée sans créer de doublon
+    // Ajouter une journée
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     long inserer(Journee journee);
 
-    // Modifier une journée existante
+    // Modifier une journée
     @Update
     int modifier(Journee journee);
 
@@ -27,7 +27,7 @@ public interface JourneeDao {
     @Delete
     int supprimer(Journee journee);
 
-    // Récupérer toutes les journées
+    // Observer toutes les journées
     @Query("SELECT * FROM journees ORDER BY date DESC")
     LiveData<List<Journee>> getToutesLesJournees();
 
@@ -39,7 +39,15 @@ public interface JourneeDao {
     @Query("SELECT * FROM journees WHERE date = :date LIMIT 1")
     LiveData<Journee> observerJourneeParDate(String date);
 
-    // Rechercher une journée par son identifiant
+    // Observer une journée par son identifiant
     @Query("SELECT * FROM journees WHERE idJournee = :id LIMIT 1")
     LiveData<Journee> getJourneeParId(long id);
+
+    // Créer une journée en conservant le dernier objectif
+    @Query("INSERT OR IGNORE INTO journees (date, objectifMl) " +
+            "VALUES (:date, COALESCE(" +
+            "(SELECT objectifMl FROM journees " +
+            "WHERE date < :date ORDER BY date DESC LIMIT 1), " +
+            ":objectifParDefaut))")
+    void assurerJournee(String date, int objectifParDefaut);
 }

@@ -17,7 +17,6 @@ public class JourneeViewModel extends AndroidViewModel {
 
     private final LiveData<List<Journee>> toutesLesJournees;
 
-    // Constructeur
     public JourneeViewModel(@NonNull Application application) {
         super(application);
 
@@ -27,33 +26,32 @@ public class JourneeViewModel extends AndroidViewModel {
                 repository.getToutesLesJournees();
     }
 
-    // Observer toutes les journées
     public LiveData<List<Journee>> getToutesLesJournees() {
         return toutesLesJournees;
     }
 
-    // Observer une journée par sa date
     public LiveData<Journee> observerJourneeParDate(String date) {
         return repository.observerJourneeParDate(date);
     }
 
-    // Observer une journée par son identifiant
     public LiveData<Journee> getJourneeParId(long id) {
         return repository.getJourneeParId(id);
     }
 
-    // Ajouter une journée
     public void inserer(Journee journee) {
         repository.inserer(journee);
     }
 
-    // Modifier une journée
     public void modifier(Journee journee) {
         repository.modifier(journee);
     }
 
-    // Supprimer une journée
     public void supprimer(Journee journee) {
         repository.supprimer(journee);
+    }
+
+    // Création automatique de la journée
+    public void assurerJournee(String date, int objectifParDefaut) {
+        repository.assurerJournee(date, objectifParDefaut);
     }
 }
