@@ -55,6 +55,7 @@
                 android:tint="@color/white" />
 
             <TextView
+                android:id="@+id/txtTotalConsomme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -91,6 +92,7 @@
                 android:progressBackgroundTint="@color/bleu_progression" />
 
             <TextView
+                android:id="@+id/txtPourcentage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espace_12"
@@ -120,6 +122,7 @@
                 android:textSize="@dimen/texte_16" />
 
             <TextView
+                android:id="@+id/txtObjectifAccueil"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/accueil_objectif_initial"

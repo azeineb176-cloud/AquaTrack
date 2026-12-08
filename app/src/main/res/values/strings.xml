@@ -21,6 +21,9 @@
     <string name="accueil_objectif_initial">2000 ml</string>
     <string name="accueil_pourcentage_initial">0 %</string>
 
+    <!-- Format dynamique -->
+    <string name="format_quantite_ml">%1$d ml</string>
+
     <!-- Historique -->
     <string name="historique_titre">Historique</string>
     <string name="historique_sous_titre">Retrouvez vos consommations précédentes.</string>
@@ -39,7 +42,13 @@
     <string name="parametres_tri">↕ Tri des journées</string>
     <string name="parametres_tri_recent">Du plus récent au plus ancien</string>
     <string name="parametres_tri_ancien">Du plus ancien au plus récent</string>
-    <string name="parametres_message_temporaire">Modification des paramètres à venir.</string>
+    <string name="parametres_message_temporaire">Modification de la langue et du tri à venir.</string>
+
+    <!-- Modification de l'objectif -->
+    <string name="parametres_nouvel_objectif">Nouvel objectif (ml)</string>
+    <string name="parametres_enregistrer">Enregistrer l\'objectif</string>
+    <string name="erreur_objectif_vide">Veuillez saisir un objectif.</string>
+    <string name="erreur_objectif_invalide">Saisissez une valeur comprise entre 1 et 10000 ml.</string>
 
     <!-- Détail journée -->
     <string name="detail_titre">Détail journée</string>
