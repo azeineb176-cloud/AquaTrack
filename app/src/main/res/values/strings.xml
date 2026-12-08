@@ -27,6 +27,7 @@
     <string name="historique_icone" translatable="false">📅</string>
     <string name="historique_vide">Aucune journée enregistrée</string>
     <string name="historique_vide_message">Votre historique apparaîtra ici après l\'enregistrement de vos prises.</string>
+    <string name="historique_voir_journee">Voir la journée d\'aujourd\'hui</string>
 
     <!-- Paramètres -->
     <string name="parametres_sous_titre">Personnalisez votre suivi d\'hydratation.</string>
@@ -40,7 +41,16 @@
     <string name="parametres_tri_ancien">Du plus ancien au plus récent</string>
     <string name="parametres_message_temporaire">Modification des paramètres à venir.</string>
 
+    <!-- Détail journée -->
+    <string name="detail_titre">Détail journée</string>
+    <string name="detail_sous_titre">Consultez vos prises d\'eau.</string>
+    <string name="detail_consommation">Consommation de la journée</string>
+    <string name="detail_prises">Prises d\'eau</string>
+    <string name="detail_vide">Aucune prise à afficher</string>
+    <string name="detail_vide_message">Enregistrement disponible prochainement.</string>
+
     <!-- Navigation -->
     <string name="retour_accueil">Retour à l\'accueil</string>
+    <string name="retour_historique">Retour à l\'historique</string>
 
 </resources>

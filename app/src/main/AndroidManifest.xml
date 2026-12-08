@@ -43,6 +43,12 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Écran détail journée -->
+        <activity
+            android:name=".ui.DetailJourneeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

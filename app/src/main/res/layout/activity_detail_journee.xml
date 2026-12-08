@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_accueil"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espace_24">
+
+        <!-- Titre -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/detail_titre"
+            android:textColor="@color/bleu_fonce"
+            android:textSize="@dimen/texte_30"
+            android:textStyle="bold" />
+
+        <!-- Sous-titre -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espace_8"
+            android:text="@string/detail_sous_titre"
+            android:textColor="@color/bleu_secondaire"
+            android:textSize="@dimen/texte_15" />
+
+        <!-- Carte de la journée -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espace_32"
+            android:background="@drawable/bg_carte_accueil"
+            android:elevation="@dimen/carte_elevation"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/espace_24">
+
+            <TextView
+                android:id="@+id/txtDateJournee"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texte_20"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="@dimen/goutte_largeur"
+                android:layout_height="@dimen/goutte_hauteur"
+                android:layout_marginTop="@dimen/espace_12"
+                android:contentDescription="@null"
+                android:src="@drawable/logo_aquatrack"
+                android:tint="@color/white" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espace_8"
+                android:gravity="center"
+                android:text="@string/detail_consommation"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texte_16" />
+
+        </LinearLayout>
+
+        <!-- Titre de la liste des prises -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espace_24"
+            android:text="@string/detail_prises"
+            android:textColor="@color/bleu_fonce"
+            android:textSize="@dimen/texte_20"
+            android:textStyle="bold" />
+
+        <!-- État vide -->
+        <LinearLayout
+            android:id="@+id/etatVidePrises"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espace_12"
+            android:background="@drawable/bg_carte_blanche"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/espace_24">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/detail_vide"
+                android:textColor="@color/bleu_fonce"
+                android:textSize="@dimen/texte_17"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espace_12"
+                android:gravity="center"
+                android:text="@string/detail_vide_message"
+                android:textColor="@color/bleu_secondaire"
+                android:textSize="@dimen/texte_15" />
+
+        </LinearLayout>
+
+        <!-- Bouton retour -->
+        <Button
+            android:id="@+id/btnRetourHistorique"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/bouton_hauteur"
+            android:layout_marginTop="@dimen/espace_24"
+            android:text="@string/retour_historique"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -67,12 +67,21 @@
 
         </LinearLayout>
 
+        <!-- Consulter la journée actuelle -->
+        <Button
+            android:id="@+id/btnVoirJournee"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/bouton_hauteur"
+            android:layout_marginTop="@dimen/espace_24"
+            android:text="@string/historique_voir_journee"
+            android:textAllCaps="false" />
+
         <!-- Bouton de retour -->
         <Button
             android:id="@+id/btnRetourAccueil"
             android:layout_width="match_parent"
             android:layout_height="@dimen/bouton_hauteur"
-            android:layout_marginTop="@dimen/espace_24"
+            android:layout_marginTop="@dimen/espace_12"
             android:text="@string/retour_accueil"
             android:textAllCaps="false" />
 
