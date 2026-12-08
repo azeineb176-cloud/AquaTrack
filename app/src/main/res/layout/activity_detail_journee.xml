@@ -58,17 +58,26 @@
                 android:tint="@color/white" />
 
             <TextView
+                android:id="@+id/txtObjectifJournee"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texte_42"
+                android:textStyle="bold" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espace_8"
                 android:gravity="center"
-                android:text="@string/detail_consommation"
+                android:text="@string/accueil_objectif"
                 android:textColor="@color/white"
                 android:textSize="@dimen/texte_16" />
 
         </LinearLayout>
 
-        <!-- Titre de la liste des prises -->
+        <!-- Titre des prises -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -109,12 +118,34 @@
 
         </LinearLayout>
 
-        <!-- Bouton retour -->
+        <!-- Bouton supprimer -->
+        <Button
+            android:id="@+id/btnSupprimerJournee"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/bouton_hauteur"
+            android:layout_marginTop="@dimen/espace_24"
+            android:enabled="false"
+            android:text="@string/detail_supprimer"
+            android:textAllCaps="false" />
+
+        <!-- Message pour la journée actuelle -->
+        <TextView
+            android:id="@+id/txtSuppressionInterdite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espace_8"
+            android:gravity="center"
+            android:text="@string/detail_suppression_interdite"
+            android:textColor="@color/bleu_secondaire"
+            android:textSize="@dimen/texte_15"
+            android:visibility="gone" />
+
+        <!-- Retour -->
         <Button
             android:id="@+id/btnRetourHistorique"
             android:layout_width="match_parent"
             android:layout_height="@dimen/bouton_hauteur"
-            android:layout_marginTop="@dimen/espace_24"
+            android:layout_marginTop="@dimen/espace_12"
             android:text="@string/retour_historique"
             android:textAllCaps="false" />
 

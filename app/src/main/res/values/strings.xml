@@ -58,6 +58,14 @@
     <string name="detail_vide">Aucune prise à afficher</string>
     <string name="detail_vide_message">Enregistrement disponible prochainement.</string>
 
+    <!-- Suppression -->
+    <string name="detail_supprimer">Supprimer la journée</string>
+    <string name="detail_suppression_interdite">Seules les journées passées peuvent être supprimées.</string>
+    <string name="suppression_titre">Supprimer cette journée ?</string>
+    <string name="suppression_message">Cette journée sera définitivement supprimée de votre historique. Cette action est irréversible.</string>
+    <string name="action_supprimer">Supprimer</string>
+    <string name="action_annuler">Annuler</string>
+
     <!-- Navigation -->
     <string name="retour_accueil">Retour à l\'accueil</string>
     <string name="retour_historique">Retour à l\'historique</string>
