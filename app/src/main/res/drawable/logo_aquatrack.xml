@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="190dp"
+    android:viewportWidth="160"
+    android:viewportHeight="190">
+
+    <!-- Forme extérieure de la goutte -->
+    <path
+        android:fillColor="#DDF4FF"
+        android:strokeColor="#0875D1"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:pathData="M80,8 C66,31 28,72 23,111 C17,151 42,178 80,178 C118,178 143,151 137,111 C132,72 94,31 80,8 Z" />
+
+    <!-- Première vague : bleu clair -->
+    <path
+        android:fillColor="#8ED4FF"
+        android:pathData="M25,117 C44,99 61,135 83,117 C103,100 119,104 136,114 L136,135 C128,165 107,176 80,176 C51,176 30,160 25,135 Z" />
+
+    <!-- Deuxième vague : bleu moyen -->
+    <path
+        android:fillColor="#42B5F5"
+        android:pathData="M24,137 C48,120 62,148 84,135 C105,122 119,124 138,133 L135,150 C123,170 104,178 80,178 C53,178 35,163 24,145 Z" />
+
+    <!-- Troisième vague : bleu foncé -->
+    <path
+        android:fillColor="#0875D1"
+        android:pathData="M25,153 C48,141 65,165 88,151 C107,140 123,143 135,149 C126,168 108,178 80,178 C54,178 35,167 25,153 Z" />
+
+    <!-- Contour final -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#0875D1"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:pathData="M80,8 C66,31 28,72 23,111 C17,151 42,178 80,178 C118,178 143,151 137,111 C132,72 94,31 80,8 Z" />
+
+</vector>

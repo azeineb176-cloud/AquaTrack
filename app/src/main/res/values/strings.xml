@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">AquaTrack</string>
+    <string name="splash_message">Suivez votre consommation d\'eau</string>
+    <string name="accueil_bonjour">Bonjour 👋</string>
+    <string name="accueil_sous_titre">Prenez soin de vous, une gorgée à la fois.</string>
+    <string name="accueil_aujourdhui">Aujourd\'hui</string>
+    <string name="accueil_consommation">Eau consommée</string>
+    <string name="accueil_objectif">Objectif quotidien</string>
+    <string name="accueil_progression">Votre progression</string>
+    <string name="accueil_ajouter">+ Ajouter de l\'eau</string>
+    <string name="accueil_historique">Historique</string>
+    <string name="accueil_parametres">Paramètres</string>
+    <string name="accueil_valeur_initiale">0 ml</string>
+    <string name="accueil_objectif_initial">2000 ml</string>
+    <string name="accueil_pourcentage_initial">0 %</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="160dp"
+    android:viewportWidth="400"
+    android:viewportHeight="160">
+
+    <!-- Vague arrière : bleu très clair -->
+    <path
+        android:fillColor="#C7E9FF"
+        android:pathData="M0,52 C70,5 120,110 200,65 C280,20 330,0 400,25 L400,160 L0,160 Z" />
+
+    <!-- Vague centrale : bleu clair -->
+    <path
+        android:fillColor="#83CBFA"
+        android:pathData="M0,100 C80,55 135,145 220,105 C295,70 340,65 400,78 L400,160 L0,160 Z" />
+
+    <!-- Vague avant : bleu -->
+    <path
+        android:fillColor="#299BEA"
+        android:pathData="M0,132 C80,105 140,165 230,140 C300,120 350,115 400,125 L400,160 L0,160 Z" />
+
+</vector>
