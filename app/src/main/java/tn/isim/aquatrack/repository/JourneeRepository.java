@@ -12,10 +12,14 @@ import tn.isim.aquatrack.data.dao.JourneeDao;
 import tn.isim.aquatrack.data.database.AquaDatabase;
 import tn.isim.aquatrack.data.entity.Journee;
 import tn.isim.aquatrack.data.model.JourneeAvecTotal;
+import tn.isim.aquatrack.util.DateUtil;
+import tn.isim.aquatrack.util.PreferencesUtilisateur;
 
 public class JourneeRepository {
 
     private final JourneeDao journeeDao;
+
+    private final PreferencesUtilisateur preferences;
 
     private static final ExecutorService executor =
             Executors.newSingleThreadExecutor();
@@ -26,6 +30,9 @@ public class JourneeRepository {
                 AquaDatabase.getInstance(application);
 
         journeeDao = database.journeeDao();
+
+        preferences =
+                new PreferencesUtilisateur(application);
     }
 
     public LiveData<List<Journee>> getToutesLesJournees() {
@@ -50,10 +57,23 @@ public class JourneeRepository {
                 journeeDao.inserer(journee));
     }
 
+    // Modifier la journée et sauvegarder l'objectif
     public void modifier(Journee journee) {
 
-        executor.execute(() ->
-                journeeDao.modifier(journee));
+        executor.execute(() -> {
+
+            int lignesModifiees =
+                    journeeDao.modifier(journee);
+
+            if (lignesModifiees > 0
+                    && journee.getDate()
+                    .equals(DateUtil.aujourdhui())) {
+
+                preferences.setObjectifMl(
+                        journee.getObjectifMl()
+                );
+            }
+        });
     }
 
     public void supprimer(Journee journee) {
@@ -62,18 +82,47 @@ public class JourneeRepository {
                 journeeDao.supprimer(journee));
     }
 
+    // Créer une journée avec l'objectif préféré
     public void assurerJournee(
             String date,
             int objectifParDefaut) {
 
-        executor.execute(() ->
-                journeeDao.assurerJournee(
-                        date,
-                        objectifParDefaut
-                ));
+        executor.execute(() -> {
+
+            // Initialiser les préférences
+            // sans perdre l'ancien objectif
+            if (!preferences.contientObjectif()) {
+
+                Integer ancienObjectif =
+                        journeeDao.getDernierObjectif(date);
+
+                int objectifInitial =
+                        ancienObjectif != null
+                                && ancienObjectif > 0
+                                ? ancienObjectif
+                                : objectifParDefaut;
+
+                preferences.setObjectifMl(
+                        objectifInitial
+                );
+            }
+
+            // Récupérer l'objectif sauvegardé
+            int objectif =
+                    preferences.getObjectifMl(
+                            objectifParDefaut
+                    );
+
+            // Créer la journée si elle n'existe pas
+            Journee journee = new Journee(
+                    date,
+                    objectif
+            );
+
+            journeeDao.inserer(journee);
+        });
     }
 
-    // Historique avec les totaux
     public LiveData<List<JourneeAvecTotal>>
     getHistoriqueAvecTotaux() {
 

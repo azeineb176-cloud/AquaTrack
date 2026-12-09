@@ -40,14 +40,24 @@ public interface JourneeDao {
             "WHERE idJournee = :id LIMIT 1")
     LiveData<Journee> getJourneeParId(long id);
 
+    // Ancienne méthode conservée pour les tests
     @Query("INSERT OR IGNORE INTO journees (date, objectifMl) " +
             "VALUES (:date, COALESCE(" +
             "(SELECT objectifMl FROM journees " +
             "WHERE date < :date ORDER BY date DESC LIMIT 1), " +
             ":objectifParDefaut))")
-    void assurerJournee(String date, int objectifParDefaut);
+    void assurerJournee(
+            String date,
+            int objectifParDefaut
+    );
 
-    // Historique avec consommation totale par journée
+    // Récupérer le dernier objectif enregistré
+    @Query("SELECT objectifMl FROM journees " +
+            "WHERE date <= :date " +
+            "ORDER BY date DESC LIMIT 1")
+    Integer getDernierObjectif(String date);
+
+    // Historique avec consommation totale
     @Query("SELECT j.idJournee AS idJournee, " +
             "j.date AS date, " +
             "j.objectifMl AS objectifMl, " +
