@@ -6,12 +6,15 @@ import android.view.View;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import tn.isim.aquatrack.R;
 import tn.isim.aquatrack.data.entity.Journee;
 import tn.isim.aquatrack.databinding.ActivityDetailJourneeBinding;
+import tn.isim.aquatrack.ui.adapter.PriseAdapter;
 import tn.isim.aquatrack.util.DateUtil;
 import tn.isim.aquatrack.viewmodel.JourneeViewModel;
+import tn.isim.aquatrack.viewmodel.PriseViewModel;
 
 public class DetailJourneeActivity extends AppCompatActivity {
 
@@ -21,6 +24,9 @@ public class DetailJourneeActivity extends AppCompatActivity {
     private ActivityDetailJourneeBinding binding;
 
     private JourneeViewModel viewModel;
+    private PriseViewModel priseViewModel;
+
+    private PriseAdapter adapter;
 
     private Journee journeeSelectionnee;
 
@@ -43,16 +49,27 @@ public class DetailJourneeActivity extends AppCompatActivity {
                 -1L
         );
 
-        // Vérification de l'identifiant
         if (idJournee <= 0) {
 
             finish();
             return;
         }
 
-        // Initialisation du ViewModel
+        // Initialisation des ViewModels
         viewModel = new ViewModelProvider(this)
                 .get(JourneeViewModel.class);
+
+        priseViewModel = new ViewModelProvider(this)
+                .get(PriseViewModel.class);
+
+        // Configuration du RecyclerView
+        adapter = new PriseAdapter();
+
+        binding.recyclerPrises.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        binding.recyclerPrises.setAdapter(adapter);
 
         // Observer la journée sélectionnée
         viewModel.getJourneeParId(idJournee)
@@ -60,7 +77,6 @@ public class DetailJourneeActivity extends AppCompatActivity {
 
                     journeeSelectionnee = journee;
 
-                    // Journée supprimée ou inexistante
                     if (journee == null) {
 
                         finish();
@@ -83,7 +99,25 @@ public class DetailJourneeActivity extends AppCompatActivity {
                     actualiserBoutonSuppression();
                 });
 
-        // Bouton supprimer
+        // Observer les prises de la journée
+        priseViewModel.getPrisesParJournee(idJournee)
+                .observe(this, prises -> {
+
+                    adapter.submitList(prises);
+
+                    boolean listeVide =
+                            prises == null || prises.isEmpty();
+
+                    binding.etatVidePrises.setVisibility(
+                            listeVide ? View.VISIBLE : View.GONE
+                    );
+
+                    binding.recyclerPrises.setVisibility(
+                            listeVide ? View.GONE : View.VISIBLE
+                    );
+                });
+
+        // Supprimer la journée
         binding.btnSupprimerJournee.setOnClickListener(
                 v -> confirmerSuppression()
         );
@@ -102,7 +136,7 @@ public class DetailJourneeActivity extends AppCompatActivity {
         actualiserBoutonSuppression();
     }
 
-    // Vérifier si la journée peut être supprimée
+    // Vérifier si la suppression est autorisée
     private boolean peutSupprimer() {
 
         return journeeSelectionnee != null
@@ -110,7 +144,7 @@ public class DetailJourneeActivity extends AppCompatActivity {
                 .compareTo(DateUtil.aujourdhui()) < 0;
     }
 
-    // Actualiser l'état du bouton
+    // Actualiser le bouton de suppression
     private void actualiserBoutonSuppression() {
 
         boolean autorisee = peutSupprimer();
@@ -126,7 +160,7 @@ public class DetailJourneeActivity extends AppCompatActivity {
         );
     }
 
-    // Afficher une boîte de dialogue
+    // Confirmation de la suppression
     private void confirmerSuppression() {
 
         if (!peutSupprimer() || suppressionEnCours) {
@@ -150,7 +184,7 @@ public class DetailJourneeActivity extends AppCompatActivity {
                 .show();
     }
 
-    // Supprimer la journée dans Room
+    // Supprimer la journée
     private void supprimerJournee() {
 
         if (!peutSupprimer() || suppressionEnCours) {

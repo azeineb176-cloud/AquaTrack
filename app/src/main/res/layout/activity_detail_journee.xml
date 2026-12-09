@@ -87,6 +87,15 @@
             android:textSize="@dimen/texte_20"
             android:textStyle="bold" />
 
+        <!-- Liste dynamique des prises -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerPrises"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espace_12"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone" />
+
         <!-- État vide -->
         <LinearLayout
             android:id="@+id/etatVidePrises"
@@ -96,7 +105,8 @@
             android:background="@drawable/bg_carte_blanche"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="@dimen/espace_24">
+            android:padding="@dimen/espace_24"
+            android:visibility="gone">
 
             <TextView
                 android:layout_width="match_parent"
@@ -107,18 +117,9 @@
                 android:textSize="@dimen/texte_17"
                 android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/espace_12"
-                android:gravity="center"
-                android:text="@string/detail_vide_message"
-                android:textColor="@color/bleu_secondaire"
-                android:textSize="@dimen/texte_15" />
-
         </LinearLayout>
 
-        <!-- Bouton supprimer -->
+        <!-- Supprimer la journée -->
         <Button
             android:id="@+id/btnSupprimerJournee"
             android:layout_width="match_parent"
@@ -128,7 +129,7 @@
             android:text="@string/detail_supprimer"
             android:textAllCaps="false" />
 
-        <!-- Message pour la journée actuelle -->
+        <!-- Protection de la journée actuelle -->
         <TextView
             android:id="@+id/txtSuppressionInterdite"
             android:layout_width="match_parent"
@@ -140,7 +141,7 @@
             android:textSize="@dimen/texte_15"
             android:visibility="gone" />
 
-        <!-- Retour -->
+        <!-- Retour vers l'historique -->
         <Button
             android:id="@+id/btnRetourHistorique"
             android:layout_width="match_parent"
