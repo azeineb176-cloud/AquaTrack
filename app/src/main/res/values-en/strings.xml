@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Application -->
+    <string name="app_name">AquaTrack</string>
+
+    <!-- Splash -->
+    <string name="splash_message">Track your daily water intake</string>
+
+    <!-- Accueil -->
+    <string name="accueil_bonjour">Hello 👋</string>
+    <string name="accueil_sous_titre">Take care of yourself, one sip at a time.</string>
+    <string name="accueil_aujourdhui">Today</string>
+    <string name="accueil_consommation">Water consumed</string>
+    <string name="accueil_objectif">Daily goal</string>
+    <string name="accueil_progression">Your progress</string>
+    <string name="accueil_ajouter">+ Add water</string>
+    <string name="accueil_historique">History</string>
+    <string name="accueil_parametres">Settings</string>
+    <string name="accueil_valeur_initiale">0 ml</string>
+    <string name="accueil_objectif_initial">2000 ml</string>
+    <string name="accueil_pourcentage_initial">0 %</string>
+
+    <!-- Format dynamique -->
+    <string name="format_quantite_ml">%1$d ml</string>
+
+    <!-- Historique -->
+    <string name="historique_titre">History</string>
+    <string name="historique_sous_titre">View your previous water intake.</string>
+    <string name="historique_icone" translatable="false">📅</string>
+    <string name="historique_vide">No days recorded</string>
+    <string name="historique_vide_message">Your history will appear here after recording water intake.</string>
+    <string name="historique_voir_journee">View today\'s summary</string>
+
+    <!-- Paramètres -->
+    <string name="parametres_sous_titre">Customize your hydration tracking.</string>
+    <string name="parametres_objectif_titre">💧 Daily goal</string>
+    <string name="parametres_objectif_description">Amount of water to reach each day.</string>
+    <string name="parametres_langue">🌐 Language</string>
+    <string name="parametres_francais">Français</string>
+    <string name="parametres_anglais">English</string>
+    <string name="parametres_tri">↕ Sort days</string>
+    <string name="parametres_tri_recent">From newest to oldest</string>
+    <string name="parametres_tri_ancien">From oldest to newest</string>
+    <string name="parametres_message_temporaire">Language and sorting settings available below.</string>
+
+    <!-- Modification de l'objectif -->
+    <string name="parametres_nouvel_objectif">New goal (ml)</string>
+    <string name="parametres_enregistrer">Save goal</string>
+    <string name="erreur_objectif_vide">Please enter a goal.</string>
+    <string name="erreur_objectif_invalide">Enter a value between 1 and 10000 ml.</string>
+
+    <!-- Détail journée -->
+    <string name="detail_titre">Day details</string>
+    <string name="detail_sous_titre">View your water intakes.</string>
+    <string name="detail_consommation">Day consumption</string>
+    <string name="detail_prises">Water intakes</string>
+    <string name="detail_vide">No intake to display</string>
+    <string name="detail_vide_message">Recording will be available soon.</string>
+
+    <!-- Suppression -->
+    <string name="detail_supprimer">Delete day</string>
+    <string name="detail_suppression_interdite">Only past days can be deleted.</string>
+    <string name="suppression_titre">Delete this day?</string>
+    <string name="suppression_message">This day will be permanently deleted from your history. This action cannot be undone.</string>
+    <string name="action_supprimer">Delete</string>
+    <string name="action_annuler">Cancel</string>
+
+    <!-- Navigation -->
+    <string name="retour_accueil">Back to home</string>
+    <string name="retour_historique">Back to history</string>
+
+    <!-- Partage -->
+    <string name="partager_bilan">Share summary</string>
+    <string name="partager_titre">Share my hydration</string>
+    <string name="partager_sujet">My AquaTrack hydration summary</string>
+    <string name="partager_message">Hydration summary for %1$s: %2$d / %3$d ml consumed (%4$d%% of daily goal)! 💧</string>
+
+</resources>

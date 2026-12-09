@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Ajout d'une prise d'eau -->
+    <string name="prise_ajout_titre">Add water intake</string>
+    <string name="prise_ajout_description">Enter the consumed amount in ml.</string>
+    <string name="prise_quantite_hint">Example: 250</string>
+    <string name="prise_action_ajouter">Add</string>
+
+    <!-- Actions sur une prise -->
+    <string name="prise_actions_titre">Intake actions</string>
+    <string name="prise_action_modifier">Edit</string>
+    <string name="prise_action_supprimer">Delete</string>
+    <string name="prise_modification_titre">Edit water intake</string>
+    <string name="prise_action_enregistrer">Save</string>
+    <string name="prise_suppression_titre">Delete this intake?</string>
+    <string name="prise_suppression_message">This water intake will be permanently deleted.</string>
+
+    <!-- Validation -->
+    <string name="prise_erreur_vide">Please enter a quantity.</string>
+    <string name="prise_erreur_invalide">Enter a quantity between 1 and 10000 ml.</string>
+    <string name="prise_journee_indisponible">Day data is loading. Please try again.</string>
+
+    <!-- Progression dynamique -->
+    <string name="format_pourcentage">%1$d %%</string>
+
+</resources>

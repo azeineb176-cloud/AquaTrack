@@ -66,6 +66,11 @@ public class ParametresActivity extends AppCompatActivity {
         binding.btnEnregistrerObjectif
                 .setOnClickListener(v -> enregistrerObjectif());
 
+        // Configurer la langue
+        actualiserAffichageLangue();
+
+        binding.txtLangue.setOnClickListener(v -> afficherDialogueLangue());
+
         // Configurer le tri
         actualiserAffichageTri();
 
@@ -74,6 +79,47 @@ public class ParametresActivity extends AppCompatActivity {
         // Retour vers l'accueil
         binding.btnRetourAccueil
                 .setOnClickListener(v -> finish());
+    }
+
+    private void actualiserAffichageLangue() {
+
+        String langue = preferences.getLangue();
+
+        if (PreferencesUtilisateur.LANGUE_EN.equals(langue)) {
+
+            binding.txtLangue.setText(R.string.parametres_anglais);
+
+        } else {
+
+            binding.txtLangue.setText(R.string.parametres_francais);
+        }
+    }
+
+    private void afficherDialogueLangue() {
+
+        CharSequence[] options = new CharSequence[] {
+                getString(R.string.parametres_francais),
+                getString(R.string.parametres_anglais)
+        };
+
+        int choixActuel = PreferencesUtilisateur.LANGUE_EN.equals(preferences.getLangue()) ? 1 : 0;
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.parametres_langue)
+                .setSingleChoiceItems(options, choixActuel, (dialog, which) -> {
+
+                    String nouvelleLangue = (which == 1)
+                            ? PreferencesUtilisateur.LANGUE_EN
+                            : PreferencesUtilisateur.LANGUE_FR;
+
+                    preferences.setLangue(nouvelleLangue);
+
+                    dialog.dismiss();
+
+                    recreate();
+                })
+                .setNegativeButton(R.string.action_annuler, null)
+                .show();
     }
 
     private void actualiserAffichageTri() {

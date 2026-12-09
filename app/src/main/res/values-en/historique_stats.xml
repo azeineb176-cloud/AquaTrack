@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="historique_objectif_atteint">
+        Goal reached
+    </string>
+
+    <string name="historique_objectif_non_atteint">
+        Goal not reached
+    </string>
+
+    <string name="historique_format_objectif">
+        / %1$d ml
+    </string>
+
+</resources>

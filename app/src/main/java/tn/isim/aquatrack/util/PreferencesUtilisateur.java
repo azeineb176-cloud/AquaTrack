@@ -3,6 +3,9 @@ package tn.isim.aquatrack.util;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
+
 public class PreferencesUtilisateur {
 
     private static final String NOM_PREFERENCES =
@@ -72,6 +75,19 @@ public class PreferencesUtilisateur {
         preferences.edit()
                 .putString(CLE_LANGUE, langue)
                 .apply();
+
+        appliquerLangue();
+    }
+
+    // Appliquer la langue enregistrée au niveau de l'application
+    public void appliquerLangue() {
+
+        String langue = getLangue();
+
+        LocaleListCompat appLocales =
+                LocaleListCompat.forLanguageTags(langue);
+
+        AppCompatDelegate.setApplicationLocales(appLocales);
     }
 
     // Récupérer l'ordre de tri
