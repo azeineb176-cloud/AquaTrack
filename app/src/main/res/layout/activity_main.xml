@@ -160,6 +160,15 @@
             android:text="@string/accueil_parametres"
             android:textAllCaps="false" />
 
+        <!-- Bouton partager -->
+        <Button
+            android:id="@+id/btnPartager"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/bouton_hauteur"
+            android:layout_marginTop="@dimen/espace_12"
+            android:text="@string/partager_bilan"
+            android:textAllCaps="false" />
+
     </LinearLayout>
 
 </ScrollView>

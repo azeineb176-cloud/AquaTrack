@@ -70,4 +70,10 @@
     <string name="retour_accueil">Retour à l\'accueil</string>
     <string name="retour_historique">Retour à l\'historique</string>
 
+    <!-- Partage -->
+    <string name="partager_bilan">Partager le bilan</string>
+    <string name="partager_titre">Partager mon hydratation</string>
+    <string name="partager_sujet">Mon bilan d\'hydratation AquaTrack</string>
+    <string name="partager_message">Bilan hydrique du %1$s : %2$d / %3$d ml consommés (%4$d%% de l\'objectif quotidien) ! 💧</string>
+
 </resources>

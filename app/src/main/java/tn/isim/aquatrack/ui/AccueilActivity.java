@@ -87,6 +87,11 @@ public class AccueilActivity extends AppCompatActivity {
 
             startActivity(intent);
         });
+
+        // Partager le bilan
+        binding.btnPartager.setOnClickListener(
+                v -> partagerBilan()
+        );
     }
 
     @Override
@@ -371,5 +376,53 @@ public class AccueilActivity extends AppCompatActivity {
         priseViewModel.inserer(nouvellePrise);
 
         dialogue.dismiss();
+    }
+
+    // Partager le bilan d'hydratation de la journée
+    private void partagerBilan() {
+
+        if (journeeActuelle == null) {
+            return;
+        }
+
+        String dateFormatee = DateUtil.formaterDate(journeeActuelle.getDate());
+
+        long pourcentage = 0L;
+
+        if (objectifActuel > 0) {
+
+            pourcentage = Math.round(
+                    totalConsomme * 100.0 / objectifActuel
+            );
+        }
+
+        String message = getString(
+                R.string.partager_message,
+                dateFormatee,
+                totalConsomme,
+                objectifActuel,
+                pourcentage
+        );
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+
+        intent.setType("text/plain");
+
+        intent.putExtra(
+                Intent.EXTRA_SUBJECT,
+                getString(R.string.partager_sujet)
+        );
+
+        intent.putExtra(
+                Intent.EXTRA_TEXT,
+                message
+        );
+
+        startActivity(
+                Intent.createChooser(
+                        intent,
+                        getString(R.string.partager_titre)
+                )
+        );
     }
 }
