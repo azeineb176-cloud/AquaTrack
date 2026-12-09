@@ -10,7 +10,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import tn.isim.aquatrack.R;
 import tn.isim.aquatrack.data.entity.Journee;
+import tn.isim.aquatrack.data.entity.Prise;
 import tn.isim.aquatrack.databinding.ActivityDetailJourneeBinding;
+import tn.isim.aquatrack.databinding.DialogAjoutPriseBinding;
 import tn.isim.aquatrack.ui.adapter.PriseAdapter;
 import tn.isim.aquatrack.util.DateUtil;
 import tn.isim.aquatrack.viewmodel.JourneeViewModel;
@@ -63,8 +65,9 @@ public class DetailJourneeActivity extends AppCompatActivity {
                 .get(PriseViewModel.class);
 
         // Configuration du RecyclerView
-        adapter = new PriseAdapter();
-
+        adapter = new PriseAdapter(
+                this::afficherActionsPrise
+        );
         binding.recyclerPrises.setLayoutManager(
                 new LinearLayoutManager(this)
         );
@@ -136,6 +139,152 @@ public class DetailJourneeActivity extends AppCompatActivity {
         actualiserBoutonSuppression();
     }
 
+    // Afficher les actions disponibles pour une prise (Modifier / Supprimer)
+    private void afficherActionsPrise(Prise prise) {
+
+        if (prise == null) {
+            return;
+        }
+
+        CharSequence[] options = new CharSequence[] {
+                getString(R.string.prise_action_modifier),
+                getString(R.string.prise_action_supprimer)
+        };
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.prise_actions_titre)
+                .setItems(options, (dialog, which) -> {
+
+                    if (which == 0) {
+                        afficherDialogueModificationPrise(prise);
+                    } else if (which == 1) {
+                        confirmerSuppressionPrise(prise);
+                    }
+                })
+                .setNegativeButton(
+                        R.string.action_annuler,
+                        (dialog, which) -> dialog.dismiss()
+                )
+                .show();
+    }
+
+    // Boîte de dialogue pour modifier une prise
+    private void afficherDialogueModificationPrise(Prise prise) {
+
+        if (prise == null) {
+            return;
+        }
+
+        DialogAjoutPriseBinding dialogueBinding =
+                DialogAjoutPriseBinding.inflate(
+                        getLayoutInflater()
+                );
+
+        dialogueBinding.editQuantite.setText(
+                String.valueOf(prise.getQuantiteMl())
+        );
+
+        AlertDialog dialogue =
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.prise_modification_titre)
+                        .setView(dialogueBinding.getRoot())
+                        .setNegativeButton(
+                                R.string.action_annuler,
+                                null
+                        )
+                        .setPositiveButton(
+                                R.string.prise_action_enregistrer,
+                                null
+                        )
+                        .create();
+
+        dialogue.setOnShowListener(v -> {
+
+            dialogue.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setOnClickListener(bouton ->
+                            enregistrerModificationPrise(
+                                    prise,
+                                    dialogueBinding,
+                                    dialogue
+                            )
+                    );
+        });
+
+        dialogue.show();
+    }
+
+    // Valider et enregistrer la modification d'une prise
+    private void enregistrerModificationPrise(
+            Prise prise,
+            DialogAjoutPriseBinding dialogueBinding,
+            AlertDialog dialogue) {
+
+        String saisie = dialogueBinding.editQuantite
+                .getText()
+                .toString()
+                .trim();
+
+        if (saisie.isEmpty()) {
+
+            dialogueBinding.editQuantite.setError(
+                    getString(R.string.prise_erreur_vide)
+            );
+
+            return;
+        }
+
+        int quantite;
+
+        try {
+
+            quantite = Integer.parseInt(saisie);
+
+        } catch (NumberFormatException e) {
+
+            dialogueBinding.editQuantite.setError(
+                    getString(R.string.prise_erreur_invalide)
+            );
+
+            return;
+        }
+
+        if (quantite < 1 || quantite > 10000) {
+
+            dialogueBinding.editQuantite.setError(
+                    getString(R.string.prise_erreur_invalide)
+            );
+
+            return;
+        }
+
+        prise.setQuantiteMl(quantite);
+
+        priseViewModel.modifier(prise);
+
+        dialogue.dismiss();
+    }
+
+    // Boîte de dialogue pour confirmer la suppression d'une prise
+    private void confirmerSuppressionPrise(Prise prise) {
+
+        if (prise == null) {
+            return;
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.prise_suppression_titre)
+                .setMessage(R.string.prise_suppression_message)
+                .setNegativeButton(
+                        R.string.action_annuler,
+                        (dialog, which) -> dialog.dismiss()
+                )
+                .setPositiveButton(
+                        R.string.action_supprimer,
+                        (dialog, which) -> priseViewModel.supprimer(prise)
+                )
+                .show();
+    }
+
     // Vérifier si la suppression est autorisée
     private boolean peutSupprimer() {
 
@@ -160,7 +309,7 @@ public class DetailJourneeActivity extends AppCompatActivity {
         );
     }
 
-    // Confirmation de la suppression
+    // Confirmation de la suppression de la journée
     private void confirmerSuppression() {
 
         if (!peutSupprimer() || suppressionEnCours) {

@@ -18,6 +18,14 @@ import tn.isim.aquatrack.databinding.ItemPriseBinding;
 public class PriseAdapter extends
         ListAdapter<Prise, PriseAdapter.PriseViewHolder> {
 
+    // Interface pour transmettre le clic à l'Activity
+    public interface OnPriseClickListener {
+
+        void onPriseClick(Prise prise);
+    }
+
+    private final OnPriseClickListener listener;
+
     // Comparaison des prises
     private static final DiffUtil.ItemCallback<Prise> DIFF_CALLBACK =
             new DiffUtil.ItemCallback<Prise>() {
@@ -45,9 +53,16 @@ public class PriseAdapter extends
                 }
             };
 
-    // Constructeur
+    // Constructeurs
     public PriseAdapter() {
+        this(null);
+    }
+
+    public PriseAdapter(OnPriseClickListener listener) {
+
         super(DIFF_CALLBACK);
+
+        this.listener = listener;
     }
 
     @NonNull
@@ -74,7 +89,7 @@ public class PriseAdapter extends
         holder.bind(getItem(position));
     }
 
-    public static class PriseViewHolder
+    public class PriseViewHolder
             extends RecyclerView.ViewHolder {
 
         private final ItemPriseBinding binding;
@@ -102,6 +117,17 @@ public class PriseAdapter extends
                     .format(new Date(prise.getHeure()));
 
             binding.txtHeure.setText(heureFormatee);
+
+            // Transmettre le clic à l'Activity
+            binding.getRoot().setOnClickListener(v -> {
+
+                int position = getBindingAdapterPosition();
+
+                if (position != RecyclerView.NO_POSITION && listener != null) {
+
+                    listener.onPriseClick(getItem(position));
+                }
+            });
         }
     }
 }

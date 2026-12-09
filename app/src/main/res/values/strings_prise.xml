@@ -7,6 +7,15 @@
     <string name="prise_quantite_hint">Exemple : 250</string>
     <string name="prise_action_ajouter">Ajouter</string>
 
+    <!-- Actions sur une prise -->
+    <string name="prise_actions_titre">Actions sur la prise</string>
+    <string name="prise_action_modifier">Modifier</string>
+    <string name="prise_action_supprimer">Supprimer</string>
+    <string name="prise_modification_titre">Modifier la prise d\'eau</string>
+    <string name="prise_action_enregistrer">Enregistrer</string>
+    <string name="prise_suppression_titre">Supprimer cette prise ?</string>
+    <string name="prise_suppression_message">Cette prise d\'eau sera définitivement supprimée.</string>
+
     <!-- Validation -->
     <string name="prise_erreur_vide">Veuillez saisir une quantité.</string>
     <string name="prise_erreur_invalide">Saisissez une quantité comprise entre 1 et 10000 ml.</string>
