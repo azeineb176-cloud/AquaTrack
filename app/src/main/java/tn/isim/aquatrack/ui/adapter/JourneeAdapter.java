@@ -1,55 +1,65 @@
 package tn.isim.aquatrack.ui.adapter;
 
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Objects;
+
 import tn.isim.aquatrack.R;
-import tn.isim.aquatrack.data.entity.Journee;
+import tn.isim.aquatrack.data.model.JourneeAvecTotal;
 import tn.isim.aquatrack.databinding.ItemJourneeBinding;
 import tn.isim.aquatrack.util.DateUtil;
 
 public class JourneeAdapter extends
-        ListAdapter<Journee, JourneeAdapter.JourneeViewHolder> {
+        ListAdapter<JourneeAvecTotal,
+                JourneeAdapter.JourneeViewHolder> {
 
-    // Interface pour transmettre le clic à l'Activity
     public interface OnJourneeClickListener {
 
-        void onJourneeClick(Journee journee);
+        void onJourneeClick(long idJournee);
     }
 
     private final OnJourneeClickListener listener;
 
-    // Comparaison des éléments de la liste
-    private static final DiffUtil.ItemCallback<Journee> DIFF_CALLBACK =
-            new DiffUtil.ItemCallback<Journee>() {
+    private static final
+    DiffUtil.ItemCallback<JourneeAvecTotal> DIFF_CALLBACK =
+            new DiffUtil.ItemCallback<JourneeAvecTotal>() {
 
                 @Override
                 public boolean areItemsTheSame(
-                        @NonNull Journee ancienne,
-                        @NonNull Journee nouvelle) {
+                        @NonNull JourneeAvecTotal ancienne,
+                        @NonNull JourneeAvecTotal nouvelle) {
 
-                    return ancienne.getIdJournee()
-                            == nouvelle.getIdJournee();
+                    return ancienne.idJournee
+                            == nouvelle.idJournee;
                 }
 
                 @Override
                 public boolean areContentsTheSame(
-                        @NonNull Journee ancienne,
-                        @NonNull Journee nouvelle) {
+                        @NonNull JourneeAvecTotal ancienne,
+                        @NonNull JourneeAvecTotal nouvelle) {
 
-                    return ancienne.getDate().equals(nouvelle.getDate())
-                            && ancienne.getObjectifMl()
-                            == nouvelle.getObjectifMl();
+                    return Objects.equals(
+                            ancienne.date,
+                            nouvelle.date
+                    )
+                            && ancienne.objectifMl
+                            == nouvelle.objectifMl
+                            && ancienne.totalMl
+                            == nouvelle.totalMl;
                 }
             };
 
-    // Constructeur
-    public JourneeAdapter(OnJourneeClickListener listener) {
+    public JourneeAdapter(
+            OnJourneeClickListener listener) {
 
         super(DIFF_CALLBACK);
 
@@ -69,7 +79,25 @@ public class JourneeAdapter extends
                         false
                 );
 
-        return new JourneeViewHolder(binding);
+        JourneeViewHolder holder =
+                new JourneeViewHolder(binding);
+
+        // Ouvrir le détail au clic
+        binding.getRoot().setOnClickListener(v -> {
+
+            int position =
+                    holder.getBindingAdapterPosition();
+
+            if (position != RecyclerView.NO_POSITION
+                    && listener != null) {
+
+                listener.onJourneeClick(
+                        getItem(position).idJournee
+                );
+            }
+        });
+
+        return holder;
     }
 
     @Override
@@ -77,49 +105,109 @@ public class JourneeAdapter extends
             @NonNull JourneeViewHolder holder,
             int position) {
 
-        Journee journee = getItem(position);
-
-        holder.bind(journee);
+        holder.bind(getItem(position));
     }
 
-    // ViewHolder
-    public class JourneeViewHolder
+    public static class JourneeViewHolder
             extends RecyclerView.ViewHolder {
 
         private final ItemJourneeBinding binding;
 
-        public JourneeViewHolder(ItemJourneeBinding binding) {
+        public JourneeViewHolder(
+                ItemJourneeBinding binding) {
 
             super(binding.getRoot());
 
             this.binding = binding;
         }
 
-        public void bind(Journee journee) {
+        public void bind(JourneeAvecTotal journee) {
 
-            // Afficher la date
+            Context context =
+                    binding.getRoot().getContext();
+
+            // Date
             binding.txtDate.setText(
-                    DateUtil.formaterDate(journee.getDate())
+                    DateUtil.formaterDate(journee.date)
             );
 
-            // Afficher l'objectif
-            binding.txtObjectif.setText(
-                    binding.getRoot().getContext().getString(
+            // Total consommé
+            binding.txtTotal.setText(
+                    context.getString(
                             R.string.format_quantite_ml,
-                            journee.getObjectifMl()
+                            journee.totalMl
                     )
             );
 
-            // Transmettre le clic à l'Activity
-            binding.getRoot().setOnClickListener(v -> {
+            // Objectif quotidien
+            binding.txtObjectif.setText(
+                    context.getString(
+                            R.string.historique_format_objectif,
+                            journee.objectifMl
+                    )
+            );
 
-                int position = getBindingAdapterPosition();
+            // Calcul du pourcentage
+            long pourcentage = 0L;
 
-                if (position != RecyclerView.NO_POSITION) {
+            if (journee.objectifMl > 0) {
 
-                    listener.onJourneeClick(getItem(position));
-                }
-            });
+                pourcentage = Math.round(
+                        journee.totalMl * 100.0
+                                / journee.objectifMl
+                );
+            }
+
+            binding.txtPourcentage.setText(
+                    context.getString(
+                            R.string.format_pourcentage,
+                            pourcentage
+                    )
+            );
+
+            binding.progressionJournee.setProgress(
+                    (int) Math.max(
+                            0L,
+                            Math.min(pourcentage, 100L)
+                    )
+            );
+
+            // Vérifier si l'objectif est atteint
+            boolean objectifAtteint =
+                    journee.objectifMl > 0
+                            && journee.totalMl
+                            >= journee.objectifMl;
+
+            binding.txtEtatObjectif.setText(
+                    objectifAtteint
+                            ? R.string.historique_objectif_atteint
+                            : R.string.historique_objectif_non_atteint
+            );
+
+            // Couleur de l'état
+            int couleurEtat = ContextCompat.getColor(
+                    context,
+                    objectifAtteint
+                            ? R.color.vert_objectif
+                            : R.color.bleu_secondaire
+            );
+
+            binding.txtEtatObjectif.setTextColor(
+                    couleurEtat
+            );
+
+            // Couleur de la barre
+            int couleurBarre = ContextCompat.getColor(
+                    context,
+                    objectifAtteint
+                            ? R.color.vert_objectif
+                            : R.color.bleu_principal
+            );
+
+            binding.progressionJournee
+                    .setProgressTintList(
+                            ColorStateList.valueOf(couleurBarre)
+                    );
         }
     }
 }

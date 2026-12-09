@@ -11,43 +11,51 @@ import androidx.room.Update;
 import java.util.List;
 
 import tn.isim.aquatrack.data.entity.Journee;
+import tn.isim.aquatrack.data.model.JourneeAvecTotal;
 
 @Dao
 public interface JourneeDao {
 
-    // Ajouter une journée
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     long inserer(Journee journee);
 
-    // Modifier une journée
     @Update
     int modifier(Journee journee);
 
-    // Supprimer une journée
     @Delete
     int supprimer(Journee journee);
 
-    // Observer toutes les journées
     @Query("SELECT * FROM journees ORDER BY date DESC")
     LiveData<List<Journee>> getToutesLesJournees();
 
-    // Rechercher une journée par sa date
-    @Query("SELECT * FROM journees WHERE date = :date LIMIT 1")
+    @Query("SELECT * FROM journees " +
+            "WHERE date = :date LIMIT 1")
     Journee getJourneeParDate(String date);
 
-    // Observer une journée par sa date
-    @Query("SELECT * FROM journees WHERE date = :date LIMIT 1")
+    @Query("SELECT * FROM journees " +
+            "WHERE date = :date LIMIT 1")
     LiveData<Journee> observerJourneeParDate(String date);
 
-    // Observer une journée par son identifiant
-    @Query("SELECT * FROM journees WHERE idJournee = :id LIMIT 1")
+    @Query("SELECT * FROM journees " +
+            "WHERE idJournee = :id LIMIT 1")
     LiveData<Journee> getJourneeParId(long id);
 
-    // Créer une journée en conservant le dernier objectif
     @Query("INSERT OR IGNORE INTO journees (date, objectifMl) " +
             "VALUES (:date, COALESCE(" +
             "(SELECT objectifMl FROM journees " +
             "WHERE date < :date ORDER BY date DESC LIMIT 1), " +
             ":objectifParDefaut))")
     void assurerJournee(String date, int objectifParDefaut);
+
+    // Historique avec consommation totale par journée
+    @Query("SELECT j.idJournee AS idJournee, " +
+            "j.date AS date, " +
+            "j.objectifMl AS objectifMl, " +
+            "COALESCE(SUM(p.quantiteMl), 0) AS totalMl " +
+            "FROM journees j " +
+            "LEFT JOIN prises p " +
+            "ON j.idJournee = p.idJournee " +
+            "GROUP BY j.idJournee, j.date, j.objectifMl " +
+            "ORDER BY j.date DESC")
+    LiveData<List<JourneeAvecTotal>> getHistoriqueAvecTotaux();
 }

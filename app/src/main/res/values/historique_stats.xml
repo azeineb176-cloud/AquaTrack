@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="historique_objectif_atteint">
+        Objectif atteint
+    </string>
+
+    <string name="historique_objectif_non_atteint">
+        Objectif non atteint
+    </string>
+
+    <string name="historique_format_objectif">
+        / %1$d ml
+    </string>
+
+    <color name="vert_objectif">#21834F</color>
+
+</resources>

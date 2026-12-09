@@ -11,6 +11,7 @@ import java.util.concurrent.Executors;
 import tn.isim.aquatrack.data.dao.JourneeDao;
 import tn.isim.aquatrack.data.database.AquaDatabase;
 import tn.isim.aquatrack.data.entity.Journee;
+import tn.isim.aquatrack.data.model.JourneeAvecTotal;
 
 public class JourneeRepository {
 
@@ -28,37 +29,54 @@ public class JourneeRepository {
     }
 
     public LiveData<List<Journee>> getToutesLesJournees() {
+
         return journeeDao.getToutesLesJournees();
     }
 
-    public LiveData<Journee> observerJourneeParDate(String date) {
+    public LiveData<Journee> observerJourneeParDate(
+            String date) {
+
         return journeeDao.observerJourneeParDate(date);
     }
 
     public LiveData<Journee> getJourneeParId(long id) {
+
         return journeeDao.getJourneeParId(id);
     }
 
     public void inserer(Journee journee) {
-        executor.execute(() -> journeeDao.inserer(journee));
+
+        executor.execute(() ->
+                journeeDao.inserer(journee));
     }
 
     public void modifier(Journee journee) {
-        executor.execute(() -> journeeDao.modifier(journee));
+
+        executor.execute(() ->
+                journeeDao.modifier(journee));
     }
 
     public void supprimer(Journee journee) {
-        executor.execute(() -> journeeDao.supprimer(journee));
+
+        executor.execute(() ->
+                journeeDao.supprimer(journee));
     }
 
-    // Créer automatiquement la journée si nécessaire
-    public void assurerJournee(String date, int objectifParDefaut) {
+    public void assurerJournee(
+            String date,
+            int objectifParDefaut) {
 
         executor.execute(() ->
                 journeeDao.assurerJournee(
                         date,
                         objectifParDefaut
-                )
-        );
+                ));
+    }
+
+    // Historique avec les totaux
+    public LiveData<List<JourneeAvecTotal>>
+    getHistoriqueAvecTotaux() {
+
+        return journeeDao.getHistoriqueAvecTotaux();
     }
 }
