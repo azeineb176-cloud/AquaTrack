@@ -57,7 +57,31 @@ public interface JourneeDao {
             "ORDER BY date DESC LIMIT 1")
     Integer getDernierObjectif(String date);
 
-    // Historique avec consommation totale
+    // Historique avec consommation totale (du plus récent au plus ancien)
+    @Query("SELECT j.idJournee AS idJournee, " +
+            "j.date AS date, " +
+            "j.objectifMl AS objectifMl, " +
+            "COALESCE(SUM(p.quantiteMl), 0) AS totalMl " +
+            "FROM journees j " +
+            "LEFT JOIN prises p " +
+            "ON j.idJournee = p.idJournee " +
+            "GROUP BY j.idJournee, j.date, j.objectifMl " +
+            "ORDER BY j.date DESC")
+    LiveData<List<JourneeAvecTotal>> getHistoriqueAvecTotauxDesc();
+
+    // Historique avec consommation totale (du plus ancien au plus récent)
+    @Query("SELECT j.idJournee AS idJournee, " +
+            "j.date AS date, " +
+            "j.objectifMl AS objectifMl, " +
+            "COALESCE(SUM(p.quantiteMl), 0) AS totalMl " +
+            "FROM journees j " +
+            "LEFT JOIN prises p " +
+            "ON j.idJournee = p.idJournee " +
+            "GROUP BY j.idJournee, j.date, j.objectifMl " +
+            "ORDER BY j.date ASC")
+    LiveData<List<JourneeAvecTotal>> getHistoriqueAvecTotauxAsc();
+
+    // Historique avec consommation totale (par défaut DESC)
     @Query("SELECT j.idJournee AS idJournee, " +
             "j.date AS date, " +
             "j.objectifMl AS objectifMl, " +

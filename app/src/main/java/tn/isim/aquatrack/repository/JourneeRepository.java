@@ -126,6 +126,17 @@ public class JourneeRepository {
     public LiveData<List<JourneeAvecTotal>>
     getHistoriqueAvecTotaux() {
 
-        return journeeDao.getHistoriqueAvecTotaux();
+        return getHistoriqueAvecTotaux(preferences.getTri());
+    }
+
+    public LiveData<List<JourneeAvecTotal>>
+    getHistoriqueAvecTotaux(String tri) {
+
+        if (PreferencesUtilisateur.TRI_ANCIEN.equals(tri)) {
+
+            return journeeDao.getHistoriqueAvecTotauxAsc();
+        }
+
+        return journeeDao.getHistoriqueAvecTotauxDesc();
     }
 }

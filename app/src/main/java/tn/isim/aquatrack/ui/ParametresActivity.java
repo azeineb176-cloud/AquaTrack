@@ -2,6 +2,7 @@ package tn.isim.aquatrack.ui;
 
 import android.os.Bundle;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -9,6 +10,7 @@ import tn.isim.aquatrack.R;
 import tn.isim.aquatrack.data.entity.Journee;
 import tn.isim.aquatrack.databinding.ActivityParametresBinding;
 import tn.isim.aquatrack.util.DateUtil;
+import tn.isim.aquatrack.util.PreferencesUtilisateur;
 import tn.isim.aquatrack.viewmodel.JourneeViewModel;
 
 public class ParametresActivity extends AppCompatActivity {
@@ -19,6 +21,8 @@ public class ParametresActivity extends AppCompatActivity {
 
     private Journee journeeActuelle;
 
+    private PreferencesUtilisateur preferences;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,6 +32,8 @@ public class ParametresActivity extends AppCompatActivity {
         );
 
         setContentView(binding.getRoot());
+
+        preferences = new PreferencesUtilisateur(this);
 
         // Initialisation du ViewModel
         viewModel = new ViewModelProvider(this)
@@ -60,9 +66,58 @@ public class ParametresActivity extends AppCompatActivity {
         binding.btnEnregistrerObjectif
                 .setOnClickListener(v -> enregistrerObjectif());
 
+        // Configurer le tri
+        actualiserAffichageTri();
+
+        binding.txtTri.setOnClickListener(v -> afficherDialogueTri());
+
         // Retour vers l'accueil
         binding.btnRetourAccueil
                 .setOnClickListener(v -> finish());
+    }
+
+    private void actualiserAffichageTri() {
+
+        String tri = preferences.getTri();
+
+        if (PreferencesUtilisateur.TRI_ANCIEN.equals(tri)) {
+
+            binding.txtTri.setText(R.string.parametres_tri_ancien);
+
+        } else {
+
+            binding.txtTri.setText(R.string.parametres_tri_recent);
+        }
+    }
+
+    private void afficherDialogueTri() {
+
+        CharSequence[] options = new CharSequence[] {
+                getString(R.string.parametres_tri_recent),
+                getString(R.string.parametres_tri_ancien)
+        };
+
+        int choixActuel = PreferencesUtilisateur.TRI_ANCIEN.equals(preferences.getTri()) ? 1 : 0;
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.parametres_tri)
+                .setSingleChoiceItems(options, choixActuel, (dialog, which) -> {
+
+                    if (which == 0) {
+
+                        preferences.setTri(PreferencesUtilisateur.TRI_RECENT);
+
+                    } else if (which == 1) {
+
+                        preferences.setTri(PreferencesUtilisateur.TRI_ANCIEN);
+                    }
+
+                    actualiserAffichageTri();
+
+                    dialog.dismiss();
+                })
+                .setNegativeButton(R.string.action_annuler, null)
+                .show();
     }
 
     private void enregistrerObjectif() {

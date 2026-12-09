@@ -5,9 +5,13 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import java.util.List;
+
+import tn.isim.aquatrack.data.model.JourneeAvecTotal;
 import tn.isim.aquatrack.databinding.ActivityHistoriqueBinding;
 import tn.isim.aquatrack.ui.adapter.JourneeAdapter;
 import tn.isim.aquatrack.viewmodel.JourneeViewModel;
@@ -19,6 +23,8 @@ public class HistoriqueActivity extends AppCompatActivity {
     private JourneeViewModel viewModel;
 
     private JourneeAdapter adapter;
+
+    private LiveData<List<JourneeAvecTotal>> historiqueLiveData;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,33 +52,49 @@ public class HistoriqueActivity extends AppCompatActivity {
 
         binding.recyclerJournees.setAdapter(adapter);
 
-        // Observer l'historique avec les totaux
-        viewModel.getHistoriqueAvecTotaux()
-                .observe(this, journees -> {
-
-                    adapter.submitList(journees);
-
-                    boolean listeVide =
-                            journees == null
-                                    || journees.isEmpty();
-
-                    binding.etatVide.setVisibility(
-                            listeVide
-                                    ? View.VISIBLE
-                                    : View.GONE
-                    );
-
-                    binding.recyclerJournees.setVisibility(
-                            listeVide
-                                    ? View.GONE
-                                    : View.VISIBLE
-                    );
-                });
-
         // Retour à l'accueil
         binding.btnRetourAccueil.setOnClickListener(
                 v -> finish()
         );
+    }
+
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+
+        chargerHistorique();
+    }
+
+    private void chargerHistorique() {
+
+        if (historiqueLiveData != null) {
+
+            historiqueLiveData.removeObservers(this);
+        }
+
+        historiqueLiveData = viewModel.getHistoriqueAvecTotaux();
+
+        historiqueLiveData.observe(this, journees -> {
+
+            adapter.submitList(journees);
+
+            boolean listeVide =
+                    journees == null
+                            || journees.isEmpty();
+
+            binding.etatVide.setVisibility(
+                    listeVide
+                            ? View.VISIBLE
+                            : View.GONE
+            );
+
+            binding.recyclerJournees.setVisibility(
+                    listeVide
+                            ? View.GONE
+                            : View.VISIBLE
+            );
+        });
     }
 
     // Ouvrir le détail d'une journée

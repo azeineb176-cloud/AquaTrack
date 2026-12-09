@@ -81,6 +81,12 @@ public class JourneeViewModel extends AndroidViewModel {
     public LiveData<List<JourneeAvecTotal>>
     getHistoriqueAvecTotaux() {
 
-        return historiqueAvecTotaux;
+        return repository.getHistoriqueAvecTotaux();
+    }
+
+    public LiveData<List<JourneeAvecTotal>>
+    getHistoriqueAvecTotaux(String tri) {
+
+        return repository.getHistoriqueAvecTotaux(tri);
     }
 }
